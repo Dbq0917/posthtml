@@ -15,6 +15,10 @@
 * Types: `Options` include `posthtml-parser` and `posthtml-render` options ([#377](https://github.com/posthtml/posthtml/issues/377)).
 * Types: `walk`/`match` callbacks may return `null`, `undefined`, `false` or a string to remove or replace a node ([#379](https://github.com/posthtml/posthtml/issues/379)).
 
+### Performance
+
+* `tree.match` now compiles each matcher expression (objects, arrays, RegExps and nested values) into a predicate once per call, instead of re-walking and re-dispatching the whole condition for every traversed node. Large trees with many selectors match several times faster while the hit set, depth-first hit order and callback invocation counts stay unchanged; mutating a selector object and calling `match` again recompiles it from the current fields.
+
 ### Development
 
 * Refresh Mocha, Chai, coverage, lint and documentation tooling; use Chai's built-in subset assertions.
